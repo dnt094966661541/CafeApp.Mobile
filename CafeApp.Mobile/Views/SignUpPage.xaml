@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CafeApp.Mobile.ViewModels"
+             x:Class="CafeApp.Mobile.Views.SignUpPage"
+             x:DataType="vm:SignUpViewModel"
+             Title="Đăng ký"
+             BackgroundColor="#FFFBF5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28,32" Spacing="14">
+
+            <Label Text="Tạo tài khoản" FontSize="26" FontAttributes="Bold" TextColor="#4A3222" />
+            <Label Text="Chỉ mất vài giây để bắt đầu đặt món"
+                   FontSize="14" TextColor="#8A7A6D" />
+
+            <Label Text="Họ và tên" FontSize="13" TextColor="#4A3222" Margin="0,10,0,0" />
+            <Border Stroke="#D9C7B5" StrokeThickness="1" BackgroundColor="White" Padding="12,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Entry Text="{Binding FullName}" Placeholder="Nguyễn Văn A" TextColor="#2B1D12" />
+            </Border>
+
+            <Label Text="Số điện thoại" FontSize="13" TextColor="#4A3222" />
+            <Border Stroke="#D9C7B5" StrokeThickness="1" BackgroundColor="White" Padding="12,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Entry Text="{Binding Phone}" Placeholder="0901234567"
+                       Keyboard="Telephone" MaxLength="12" TextColor="#2B1D12" />
+            </Border>
+
+            <Label Text="Mật khẩu" FontSize="13" TextColor="#4A3222" />
+            <Border Stroke="#D9C7B5" StrokeThickness="1" BackgroundColor="White" Padding="12,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Entry Text="{Binding Password}" Placeholder="Ít nhất 6 ký tự"
+                       IsPassword="True" TextColor="#2B1D12" />
+            </Border>
+
+            <Label Text="Nhập lại mật khẩu" FontSize="13" TextColor="#4A3222" />
+            <Border Stroke="#D9C7B5" StrokeThickness="1" BackgroundColor="White" Padding="12,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Entry Text="{Binding ConfirmPassword}" Placeholder="Nhập lại mật khẩu"
+                       IsPassword="True" TextColor="#2B1D12" />
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}" TextColor="#C0392B" FontSize="13"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="Đăng ký" Command="{Binding SignUpCommand}"
+                    BackgroundColor="#6F4E37" TextColor="White" FontAttributes="Bold"
+                    CornerRadius="12" HeightRequest="52" Margin="0,8,0,0" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               Color="#6F4E37" />
+
+            <Button Text="Đã có tài khoản? Đăng nhập" BackgroundColor="Transparent"
+                    TextColor="#6F4E37" Command="{Binding BackCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CafeApp.Mobile.ViewModels"
+             x:Class="CafeApp.Mobile.Views.SignInPage"
+             x:DataType="vm:SignInViewModel"
+             Title="Đăng nhập"
+             BackgroundColor="#FFFBF5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28,40" Spacing="16">
+
+            <Label Text="Chào mừng trở lại" FontSize="26" FontAttributes="Bold"
+                   TextColor="#4A3222" />
+            <Label Text="Đăng nhập bằng số điện thoại để tiếp tục"
+                   FontSize="14" TextColor="#8A7A6D" />
+
+            <Label Text="Số điện thoại" FontSize="13" TextColor="#4A3222" Margin="0,12,0,0" />
+            <Border Stroke="#D9C7B5" StrokeThickness="1" BackgroundColor="White" Padding="12,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Entry Text="{Binding Phone}" Placeholder="0901234567"
+                       Keyboard="Telephone" MaxLength="12" TextColor="#2B1D12" />
+            </Border>
+
+            <Label Text="Mật khẩu" FontSize="13" TextColor="#4A3222" />
+            <Border Stroke="#D9C7B5" StrokeThickness="1" BackgroundColor="White" Padding="12,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry Text="{Binding Password}" Placeholder="Ít nhất 6 ký tự"
+                           IsPassword="{Binding IsPasswordHidden}" TextColor="#2B1D12" />
+                    <Button Grid.Column="1" Text="👁" BackgroundColor="Transparent"
+                            Command="{Binding TogglePasswordCommand}" />
+                </Grid>
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}" TextColor="#C0392B" FontSize="13"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="Đăng nhập" Command="{Binding SignInCommand}"
+                    BackgroundColor="#6F4E37" TextColor="White" FontAttributes="Bold"
+                    CornerRadius="12" HeightRequest="52" Margin="0,8,0,0" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               Color="#6F4E37" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4" Margin="0,12,0,0">
+                <Label Text="Chưa có tài khoản?" TextColor="#8A7A6D" VerticalOptions="Center" />
+                <Button Text="Đăng ký ngay" BackgroundColor="Transparent"
+                        TextColor="#6F4E37" FontAttributes="Bold" Padding="0"
+                        Command="{Binding GoToSignUpCommand}" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
